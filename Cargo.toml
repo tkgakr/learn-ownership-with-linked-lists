@@ -1,0 +1,8 @@
+[package]
+name = "learn-ownership-with-linked-lists"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+ghost-cell = "0.2.6"
+typed-arena = "2.0.2"
