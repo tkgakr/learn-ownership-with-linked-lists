@@ -66,3 +66,102 @@ impl<T> Drop for List<T> {
 }
 
 fn main() {}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn test_new() {
+        let list: List<i32> = List::new();
+        assert_eq!(list.peek(), None);
+    }
+
+    #[test]
+    fn test_push_and_pop() {
+        let mut list = List::new();
+
+        // Check empty list
+        assert_eq!(list.pop(), None);
+
+        // Push some elements
+        list.push(1);
+        list.push(2);
+        list.push(3);
+
+        // Pop then back
+        assert_eq!(list.pop(), Some(3));
+        assert_eq!(list.pop(), Some(2));
+
+        // Push more
+        list.push(4);
+        list.push(5);
+
+        // Pop all
+        assert_eq!(list.pop(), Some(5));
+        assert_eq!(list.pop(), Some(4));
+        assert_eq!(list.pop(), Some(1));
+
+        // Check empty list
+        assert_eq!(list.pop(), None);
+    }
+
+    #[test]
+    fn test_peek() {
+        let mut list = List::new();
+
+        // Peek empty list
+        assert_eq!(list.peek(), None);
+
+        // Peek with elements
+        list.push(1);
+        assert_eq!(list.peek(), Some(&1));
+
+        list.push(2);
+        assert_eq!(list.peek(), Some(&2));
+
+        // Peek doesn't remove
+        assert_eq!(list.peek(), Some(&2));
+
+        // Pop and peek again
+        list.pop();
+        assert_eq!(list.peek(), Some(&1));
+
+        list.pop();
+        assert_eq!(list.peek(), None);
+    }
+
+    #[test]
+    fn test_basic_operation() {
+        let mut list = List::new();
+
+        // Test push and peek
+        list.push(10);
+        assert_eq!(list.peek(), Some(&10));
+
+        list.push(20);
+        assert_eq!(list.peek(), Some(&20));
+
+        list.push(30);
+        assert_eq!(list.peek(), Some(&30));
+
+        // Test pop sequence
+        assert_eq!(list.pop(), Some(30));
+        assert_eq!(list.pop(), Some(20));
+        assert_eq!(list.pop(), Some(10));
+        assert_eq!(list.pop(), None);
+    }
+
+    #[test]
+    fn test_with_strings() {
+        let mut list = List::new();
+
+        list.push(String::from("hello"));
+        list.push(String::from("world"));
+
+        assert_eq!(list.peek(), Some(&String::from("world")));
+        assert_eq!(list.pop(), Some(String::from("world")));
+        assert_eq!(list.pop(), Some(String::from("hello")));
+        assert_eq!(list.pop(), None);
+    }
+}
